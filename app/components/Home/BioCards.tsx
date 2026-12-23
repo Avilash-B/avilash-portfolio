@@ -9,8 +9,12 @@ import { glassSx } from "../../styles/glass"
 const paperSx = (theme: Theme) => ({
   ...glassSx(theme),
   borderRadius: 3,
-  p: 2.5,
+  p: { xs: 2.5, md: 'clamp(14px, 2.8vh, 36px)' },
   width: '100%',
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
 })
 
 const DraggablePaper = ({ children, sx = {} }: { children: React.ReactNode; sx?: object }) => {
@@ -51,11 +55,17 @@ const DraggablePaper = ({ children, sx = {} }: { children: React.ReactNode; sx?:
 }
 
 const BioCards = ({ age }: { age: string }) => (
-  <Stack spacing={2} sx={{ width: '100%', height: '100%' }} alignItems="stretch">
+  <Stack sx={{ width: '100%', height: '100%', gap: { xs: 2, md: 'clamp(12px, 2vh, 22px)' } }} alignItems="stretch">
     <DraggablePaper sx={{ flex: 1 }}>
       <Box
         component="pre"
-        sx={{ fontFamily: 'monospace', fontSize: '0.95rem', lineHeight: 1.8, margin: 0, whiteSpace: 'pre-wrap' }}
+        sx={{
+          fontFamily: 'monospace',
+          fontSize: { xs: '0.95rem', md: 'clamp(0.8rem, min(1.2vw, 2vh), 1.25rem)' },
+          lineHeight: 1.85,
+          margin: 0,
+          whiteSpace: 'pre-wrap',
+        }}
       >
         <Box component="span" sx={{ color: 'secondary.main' }}>const</Box>{' '}
         <Box component="span" sx={{ color: 'warning.main' }}>name</Box>
@@ -86,7 +96,14 @@ const BioCards = ({ age }: { age: string }) => (
     </DraggablePaper>
 
     <DraggablePaper sx={{ flex: 1 }}>
-      <Typography sx={{ fontFamily: 'monospace', fontSize: '0.95rem', lineHeight: 1.6, color: 'text.secondary' }}>
+      <Typography
+        sx={{
+          fontFamily: 'monospace',
+          fontSize: { xs: '0.95rem', md: 'clamp(0.8rem, min(1.2vw, 2vh), 1.25rem)' },
+          lineHeight: 1.75,
+          color: 'text.secondary',
+        }}
+      >
         <Box component="span" sx={{ color: 'success.main', display: 'block', mb: 0.5 }}>
           {'// about me'}
         </Box>

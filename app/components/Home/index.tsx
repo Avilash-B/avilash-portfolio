@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useLayoutEffect, useRef } from "react"
 import { Box, Container, Fade, Grid, Stack } from "@mui/material"
 import { useScrollAnimation } from "../../hooks/useScrollAnimation"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/layout"
 import ProfileCard from "./ProfileCard"
 import StatCard from "./StatCard"
 import BioCards from "./BioCards"
@@ -57,29 +58,44 @@ const Home: React.FC = () => {
     <Box
       id="home"
       component="section"
-      sx={{
+      sx={(theme) => ({
         minHeight: '100vh',
-        pt: 10,
-        pb: 6,
+        pt: { xs: 10, md: 'clamp(92px, 10vh, 108px)' },
+        pb: { xs: 6, md: '80px' },
+        [theme.breakpoints.up(1700)]: {
+          pb: 'clamp(40px, 5vh, 64px)',
+        },
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-      }}
+      })}
     >
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 10 }}>
+      <Container
+        maxWidth={SITE_CONTAINER_MAX_WIDTH}
+        sx={{ position: 'relative', zIndex: 10, px: SITE_CONTAINER_PX }}
+      >
         <Fade in={isVisible} timeout={1000}>
           <Box ref={ref}>
             <Grid
               container
-              spacing={2}
+              spacing={{ xs: 2, md: 2, lg: 3 }}
               alignItems="stretch"
               ref={gridContainerRef}
-              sx={{ flexWrap: { xs: "wrap", md: "nowrap" } }}
+              sx={(theme) => ({
+                flexWrap: { xs: "wrap", md: "nowrap" },
+                minHeight: {
+                  md: 'min(calc(100vh - clamp(92px, 10vh, 108px) - 80px), 740px)',
+                },
+                [theme.breakpoints.up(1700)]: {
+                  minHeight: 'min(calc(100vh - clamp(92px, 10vh, 108px) - clamp(40px, 5vh, 64px)), 740px)',
+                },
+              })}
             >
               <Grid
-                size={{ xs: 12, md: 2.4 }}
+                size={{ xs: 12, md: 2.6, lg: 2.4 }}
                 ref={profileItemRef}
+                sx={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}
                 style={{
                   transform: showSides ? "translateX(0)" : `translateX(${centerOffset}px)`,
                   transition: showSides ? "transform 0.7s ease" : "none",
@@ -88,15 +104,23 @@ const Home: React.FC = () => {
                 <ProfileCard onComplete={handleSignatureComplete} />
               </Grid>
 
-              <Grid size={{ xs: 12, md: 2 }} style={slideStyle("left")}>
-                <Stack spacing={2} sx={{ height: '100%' }}>
+              <Grid
+                size={{ xs: 12, md: 2.2, lg: 2 }}
+                sx={{ minWidth: 0 }}
+                style={slideStyle("left")}
+              >
+                <Stack sx={{ height: '100%', gap: { xs: 2, md: 'clamp(12px, 2vh, 22px)' } }}>
                   <StatCard label="Experience" value={experience} unit="years" />
                   <StatCard label="Projects" value="20" unit="delivered" />
                   <StatCard label="Clients" value="10" unit="worked with" />
                 </Stack>
               </Grid>
 
-              <Grid size={{ xs: 12, md: 7.6 }} style={slideStyle("right")}>
+              <Grid
+                size={{ xs: 12, md: 7.2, lg: 7.6 }}
+                sx={{ minWidth: 0 }}
+                style={slideStyle("right")}
+              >
                 <BioCards age={age} />
               </Grid>
             </Grid>

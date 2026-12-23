@@ -8,9 +8,13 @@ import { glassSx } from "../../styles/glass"
 const paperSx = (theme: import("@mui/material/styles").Theme) => ({
   ...glassSx(theme),
   borderRadius: 3,
-  p: 2.5,
+  p: { xs: 2.5, md: 'clamp(14px, 2.6vh, 32px)' },
   width: '100%',
   flex: 1,
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
 })
 
 const StatCard = ({
@@ -58,13 +62,38 @@ const StatCard = ({
         '&:active': { cursor: 'grabbing' },
       })}
     >
-      <Typography variant="body1" sx={{ color: 'secondary.main', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+      <Typography
+        variant="body1"
+        sx={{
+          color: 'secondary.main',
+          fontFamily: 'monospace',
+          fontSize: { xs: '0.95rem', md: 'clamp(0.8rem, min(1.3vw, 2vh), 1.2rem)' },
+          whiteSpace: 'nowrap',
+        }}
+      >
         {label}
       </Typography>
-      <Typography variant="h3" sx={{ fontFamily: 'monospace', fontWeight: 700, color: 'warning.main' }}>
+      <Typography
+        variant="h3"
+        sx={{
+          fontFamily: 'monospace',
+          fontWeight: 700,
+          color: 'warning.main',
+          fontSize: { xs: '3rem', md: 'clamp(1.9rem, min(3.6vw, 6.2vh), 4rem)' },
+          lineHeight: 1.15,
+        }}
+      >
         {value}+
       </Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+          fontFamily: 'monospace',
+          fontSize: { xs: '0.95rem', md: 'clamp(0.8rem, min(1.3vw, 2vh), 1.2rem)' },
+          whiteSpace: 'nowrap',
+        }}
+      >
         {unit}
       </Typography>
     </Paper>

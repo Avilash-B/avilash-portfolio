@@ -13,6 +13,7 @@ import {
 import { Launch, GitHub } from "@mui/icons-material"
 import { useScrollAnimation } from "../hooks/useScrollAnimation"
 import { glassSx, glassHoverSx } from "../styles/glass"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
 
 const Projects = () => {
   const [visibleCards, setVisibleCards] = useState<boolean[]>([])
@@ -132,7 +133,7 @@ const Projects = () => {
       component="section"
       sx={{ py: 10, minHeight: '100vh' }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth={SITE_CONTAINER_MAX_WIDTH} sx={{ px: SITE_CONTAINER_PX }}>
         <Fade in={isVisible} timeout={1000}>
           <Box ref={ref}>
             <Typography
@@ -165,6 +166,9 @@ const Projects = () => {
                 <Box
                   key={project.title}
                   sx={{
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'center',
                     transform: visibleCards[index] 
                       ? 'translateX(0)' 
                       : {
@@ -185,7 +189,7 @@ const Projects = () => {
                       ...glassSx(theme),
                       height: 'auto',
                       width: '100%',
-                      maxWidth: 400,
+                      maxWidth: { xs: 400, lg: '100%' },
                       display: 'flex',
                       flexDirection: 'column',
                       borderRadius: 4,

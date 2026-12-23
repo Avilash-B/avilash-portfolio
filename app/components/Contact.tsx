@@ -14,6 +14,7 @@ import {
 import { Email, LocationOn } from "@mui/icons-material"
 import { useScrollAnimation } from "../hooks/useScrollAnimation"
 import { glassSx, glassHoverSx } from "../styles/glass"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -96,7 +97,7 @@ const Contact = () => {
       component="section"
       sx={{ py: 10, minHeight: '100vh' }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth={SITE_CONTAINER_MAX_WIDTH} sx={{ px: SITE_CONTAINER_PX }}>
         <Fade in={isVisible} timeout={1000}>
           <Box ref={ref}>
             <Typography
