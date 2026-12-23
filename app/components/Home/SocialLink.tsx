@@ -23,6 +23,10 @@ const SocialLink = ({
       download={download}
       sx={{
         color: 'inherit',
+        p: { xs: 1, md: 'clamp(5px, 0.85vh, 10px)' },
+        '& .MuiSvgIcon-root': {
+          fontSize: { xs: '1.5rem', md: 'clamp(1.15rem, 2.5vh, 1.75rem)' },
+        },
         transition: 'all 0.3s ease-in-out',
         '&:hover': { color: 'inherit', opacity: 0.7, transform: 'scale(1.5)' },
       }}

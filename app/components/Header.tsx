@@ -19,6 +19,7 @@ import {
 } from "@mui/material"
 import { Menu, Close } from "@mui/icons-material"
 import { glassSx } from "../styles/glass"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -108,10 +109,10 @@ const Header = () => {
             left: isScrolled ? 0 : '50%',
             transform: isScrolled ? 'none' : 'translateX(-50%)',
             width: '100%',
-            maxWidth: isScrolled ? '100%' : (theme) => theme.breakpoints.values.lg,
+            maxWidth: isScrolled ? '100%' : (theme) => theme.breakpoints.values[SITE_CONTAINER_MAX_WIDTH],
             backgroundColor: 'transparent',
             zIndex: 1100,
-            px: isScrolled ? 0 : 2,
+            px: isScrolled ? 0 : SITE_CONTAINER_PX,
             transition: 'all 0.3s ease-in-out',
           }}
         >

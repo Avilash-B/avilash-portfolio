@@ -15,6 +15,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { treeData } from "./treeData";
 import { DISABLE_TREE_VIEW } from "./config";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/layout";
 import KnowledgeTree from "./KnowledgeTree";
 import MobileTree from "./MobileTree";
 import DetailPanel from "./DetailPanel";
@@ -74,8 +75,8 @@ const KnowledgeTreeSection = () => {
       }}
     >
       <Container
-        maxWidth="lg"
-        sx={{ height: useListLayout ? "auto" : "100%", display: "flex", flexDirection: "column" }}
+        maxWidth={SITE_CONTAINER_MAX_WIDTH}
+        sx={{ height: useListLayout ? "auto" : "100%", display: "flex", flexDirection: "column", px: SITE_CONTAINER_PX }}
       >
         <Fade in={isVisible} timeout={1000} style={{ height: useListLayout ? "auto" : "100%" }}>
           <Box

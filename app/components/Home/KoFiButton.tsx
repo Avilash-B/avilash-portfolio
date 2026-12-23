@@ -18,9 +18,11 @@ const KoFiButton = () => (
     sx={(theme: Theme) => ({
       textTransform: 'none',
       fontWeight: 600,
+      whiteSpace: 'nowrap',
       borderRadius: 999,
-      px: 2.5,
-      py: 0.75,
+      px: { xs: 2.5, md: 'clamp(12px, 2vw, 28px)' },
+      py: { xs: 0.75, md: 'clamp(4px, 1vh, 10px)' },
+      fontSize: { xs: '0.875rem', md: 'clamp(0.75rem, min(1.2vw, 1.8vh), 1rem)' },
       color: '#fff',
       background: 'linear-gradient(135deg, #ff5e5b, #ff8a5b)',
       boxShadow:

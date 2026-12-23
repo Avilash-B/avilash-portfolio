@@ -5,6 +5,7 @@ import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import SchoolIcon from "@mui/icons-material/School";
 import { glassSx, glassHoverSx } from "../styles/glass";
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout";
 import { TreeItem, TreeTrunk, useTreeAnimation } from "./Common/VerticalTree";
 
 const educations = [
@@ -38,7 +39,7 @@ const Education = () => {
       py={10}
       sx={{ minHeight: '100vh' }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth={SITE_CONTAINER_MAX_WIDTH} sx={{ px: SITE_CONTAINER_PX }}>
         <Typography
           variant="h3"
           align="center"

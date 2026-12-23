@@ -90,35 +90,37 @@ const SignatureText = ({ onComplete }: Props) => {
       }
   return (
     <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
-      <svg
-        width="200"
-        height="100"
-        viewBox="0 0 200 100"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ overflow: 'visible' }}
-      >
-        <g transform="rotate(-8, 100, 50)">
-          <text x="20" y="42" fontSize="44" className="sig-letter">
-            {FIRST.split("").map((char, i) => (
-              <tspan key={i} style={letterStyle(i)}>{char}</tspan>
-            ))}
-          </text>
+      <Box sx={{ width: '100%', maxWidth: { xs: 200, md: 'min(100%, clamp(140px, 26vh, 260px))' } }}>
+        <svg
+          width="200"
+          height="100"
+          viewBox="0 0 200 100"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ overflow: 'visible', width: '100%', height: 'auto', display: 'block' }}
+        >
+          <g transform="rotate(-8, 100, 50)">
+            <text x="20" y="42" fontSize="44" className="sig-letter">
+              {FIRST.split("").map((char, i) => (
+                <tspan key={i} style={letterStyle(i)}>{char}</tspan>
+              ))}
+            </text>
 
-          <text x="48" y="75" fontSize="44" className="sig-letter">
-            {LAST.split("").map((char, i) => (
-              <tspan key={i} style={letterStyle(i, lastStartDelay)}>{char}</tspan>
-            ))}
-          </text>
+            <text x="48" y="75" fontSize="44" className="sig-letter">
+              {LAST.split("").map((char, i) => (
+                <tspan key={i} style={letterStyle(i, lastStartDelay)}>{char}</tspan>
+              ))}
+            </text>
 
-          {/* Underline: left to right, rough hand-drawn wobble */}
-          <path
-            d="M 16 83 C 55 80, 75 84, 94 82 C 112 80, 130 84, 165 83"
-            className="sig-underline"
-            pathLength="1"
-            style={halfUnderlineStyle(0)}
-          />
-        </g>
-      </svg>
+            {/* Underline: left to right, rough hand-drawn wobble */}
+            <path
+              d="M 16 83 C 55 80, 75 84, 94 82 C 112 80, 130 84, 165 83"
+              className="sig-underline"
+              pathLength="1"
+              style={halfUnderlineStyle(0)}
+            />
+          </g>
+        </svg>
+      </Box>
     </Box>
   )
 }

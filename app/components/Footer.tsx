@@ -1,4 +1,5 @@
 import { Box, Container, Typography, Link, Stack } from "@mui/material"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
 
 const Footer = () => {
   return (
@@ -10,7 +11,7 @@ const Footer = () => {
         py: 4
       }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth={SITE_CONTAINER_MAX_WIDTH} sx={{ px: SITE_CONTAINER_PX }}>
         <Stack 
           direction={{ xs: 'column', md: 'row' }} 
           justifyContent="space-between" 

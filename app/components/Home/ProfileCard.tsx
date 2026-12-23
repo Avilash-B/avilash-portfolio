@@ -16,16 +16,18 @@ const ProfileCard = ({ onComplete }: { onComplete?: () => void }) => {
   }, [onComplete])
 
   return (
-  <Stack spacing={2} sx={{ height: '100%', justifyContent: 'center' }}>
-    <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+  <Stack sx={{ flex: 1, height: '100%', minHeight: 0, justifyContent: 'center', gap: { xs: 2, md: 'clamp(10px, 2vh, 22px)' } }}>
+    <Box sx={{ display: 'flex', justifyContent: 'center', flex: { md: 1 }, minHeight: { md: 0 } }}>
       <Box
         sx={{
           position: 'relative',
-          width: { xs: 190, sm: 210, md: 220 },
-          aspectRatio: '353 / 466',
+          width: '100%',
+          maxWidth: { xs: 190, sm: 210, md: '100%' },
+          aspectRatio: { xs: '353 / 466', md: 'auto' },
+          height: { md: '100%' },
+          minHeight: { md: 200 },
           borderRadius: '28px',
           p: '2px',
-          flexShrink: 0,
           background: 'linear-gradient(135deg, #1e3a8a, #581c87, #0e7490)',
           boxShadow: (theme) =>
             theme.palette.mode === 'dark'
@@ -40,7 +42,7 @@ const ProfileCard = ({ onComplete }: { onComplete?: () => void }) => {
             src="/images/avilash-2.jpg"
             alt="Avilash"
             fill
-            sizes="(max-width: 600px) 190px, (max-width: 900px) 210px, 220px"
+            sizes="(max-width: 600px) 190px, (max-width: 900px) 210px, 320px"
             style={{ objectFit: 'cover', objectPosition: 'top' }}
             priority
           />
@@ -48,18 +50,25 @@ const ProfileCard = ({ onComplete }: { onComplete?: () => void }) => {
       </Box>
     </Box>
 
-    <Box sx={{ color: 'text.primary' }}>
-      <Stack direction="row" spacing={1.2} alignItems="center" justifyContent="center">
+    <Box sx={{ color: 'text.primary', flexShrink: 0 }}>
+      <Stack direction="row" alignItems="center" justifyContent="center" sx={{ gap: { xs: 1.2, md: 'clamp(4px, 0.8vw, 12px)' } }}>
         <SocialLink href="https://www.linkedin.com/in/avilashbharti" icon={<LinkedIn />} label="LinkedIn" />
         <SocialLink href="https://github.com/avilash-b" icon={<GitHub />} label="GitHub" />
         <SocialLink href="https://www.instagram.com/avilash_bharti" icon={<Instagram />} label="Instagram" />
         <SocialLink href="/docs/resume.pdf" icon={<FileDownload />} label="Download Resume" download />
       </Stack>
-      <Box sx={{ mt: 1 }}>
+      <Box sx={{ mt: { xs: 1, md: 'clamp(5px, 1.1vh, 12px)' } }}>
         <SignatureText onComplete={handleComplete} />
       </Box>
-      <Fade in={signatureDone} timeout={600} mountOnEnter unmountOnExit>
-        <Box sx={{ mt: 1.5, display: 'flex', justifyContent: 'center' }}>
+      <Fade in={signatureDone} timeout={600}>
+        <Box
+          sx={{
+            mt: { xs: 1.5, md: 'clamp(6px, 1.4vh, 14px)' },
+            display: 'flex',
+            justifyContent: 'center',
+            pointerEvents: signatureDone ? 'auto' : 'none',
+          }}
+        >
           <KoFiButton />
         </Box>
       </Fade>
