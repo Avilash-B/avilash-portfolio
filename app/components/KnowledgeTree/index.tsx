@@ -1,4 +1,6 @@
-import { useState } from "react";
+'use client'
+
+import { useState } from 'react'
 import {
   Box,
   Chip,
@@ -10,49 +12,60 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import { treeData } from "./treeData";
-import { DISABLE_TREE_VIEW } from "./config";
-import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/containerLayout";
-import KnowledgeTree from "./KnowledgeTree";
-import MobileTree from "./MobileTree";
-import DetailPanel from "./DetailPanel";
+} from '@mui/material'
+import SearchIcon from '@mui/icons-material/Search'
+import AccountTreeIcon from '@mui/icons-material/AccountTree'
+import ViewAgendaIcon from '@mui/icons-material/ViewAgenda'
+import { treeData } from './treeData'
+import { DISABLE_TREE_VIEW } from './config'
+import { useScrollAnimation } from '../../hooks/useScrollAnimation'
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from '../../styles/containerLayout'
+import KnowledgeTree from './KnowledgeTree'
+import MobileTree from './MobileTree'
+import DetailPanel from './DetailPanel'
 
 /**
- * "The Knowledge Tree" — an interactive Yggdrasil-inspired visualization of
- * skills, domains and projects. Data-driven from treeData.ts.
+ * "The Knowledge Tree" — an interactive panoramic Yggdrasil visualization of
+ * skills, foundational roots, domains and projects. Data-driven from treeData.ts.
  */
 const KnowledgeTreeSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const { ref, isVisible } = useScrollAnimation()
+  const theme = useTheme()
+  const isDark = theme.palette.mode === 'dark'
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
 
-  // Starts from the config default; the "Simple View" toggle flips it at runtime.
-  const [disableTreeView, setDisableTreeView] = useState(DISABLE_TREE_VIEW);
-  // With the canvas disabled, the list view (built for mobile) is used everywhere.
-  const useListLayout = disableTreeView || isMobile;
+  const [disableTreeView, setDisableTreeView] = useState(DISABLE_TREE_VIEW)
+  const useListLayout = disableTreeView || isMobile
 
-  const [query, setQuery] = useState("");
-  const [activeBranch, setActiveBranch] = useState<string | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState('')
+  const [activeBranch, setActiveBranch] = useState<string | null>(null)
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
+  const [selectedProject, setSelectedProject] = useState<string | null>(null)
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
 
   const toggleBranch = (id: string) =>
     setCollapsed((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
 
   const handleSelectSkill = (id: string) => {
     if (document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
+      document.activeElement.blur()
     }
-    setSelectedSkill(id);
-  };
+    setSelectedProject(null)
+    setSelectedSkill(id)
+  }
+
+  const handleSelectProject = (id: string) => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur()
+    }
+    setSelectedSkill(null)
+    setSelectedProject(id)
+  }
 
   const treeProps = {
     isVisible,
@@ -61,174 +74,197 @@ const KnowledgeTreeSection = () => {
     collapsed,
     onToggleBranch: toggleBranch,
     onSelectSkill: handleSelectSkill,
-  };
+    onSelectProject: handleSelectProject,
+  }
 
   return (
     <Box
       id="knowledge-tree"
       component="section"
       sx={{
-        // The interactive canvas needs to fit exactly one screen (its pan/zoom
-        // only make sense within a fixed viewport); the list view has no such
-        // constraint, so it's left to grow naturally instead of clipping its
-        // own content behind an internal scrollbar.
-        height: useListLayout ? "auto" : "100vh",
-        minHeight: "100vh",
-        pt: { xs: 10, md: "88px" },
-        // pb: 2,
-        display: "flex",
-        flexDirection: "column",
-        overflow: useListLayout ? "visible" : "hidden",
+        height: useListLayout ? 'auto' : '100vh',
+        minHeight: '100vh',
+        pt: { xs: 10, md: '82px' },
+        pb: useListLayout ? 4 : 1.5,
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: useListLayout ? 'visible' : 'hidden',
       }}
     >
       <Container
         maxWidth={SITE_CONTAINER_MAX_WIDTH}
-        sx={{ height: useListLayout ? "auto" : "100%", display: "flex", flexDirection: "column", px: SITE_CONTAINER_PX }}
+        sx={{
+          height: useListLayout ? 'auto' : '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          px: SITE_CONTAINER_PX,
+        }}
       >
-        <Fade in={isVisible} timeout={1000} style={{ height: useListLayout ? "auto" : "100%" }}>
+        <Fade in={isVisible} timeout={800} style={{ height: useListLayout ? 'auto' : '100%' }}>
           <Box
             ref={ref}
-            sx={{ height: useListLayout ? "auto" : "100%", display: "flex", flexDirection: "column" }}
+            sx={{ height: useListLayout ? 'auto' : '100%', display: 'flex', flexDirection: 'column' }}
           >
-            {/* <Typography
-                          variant="h4"
-                          component="h2"
-                          sx={{
-                            fontWeight: 'bold',
-                            // mb: 4,
-                            textAlign: 'center',
-                            color: 'text.primary',
-                            fontFamily: 'monospace',
-                          }}
-                        >
-                          Skills
-                        </Typography> */}
             {!disableTreeView && (
               <Typography
                 sx={{
-                  textAlign: "center",
-                  color: "text.secondary",
-                  mb: 1,
-                  fontFamily: "monospace",
-                  fontSize: "0.8rem",
+                  textAlign: 'center',
+                  color: 'text.secondary',
+                  mb: 0.9,
+                  fontFamily: 'monospace',
+                  fontSize: '0.78rem',
+                  letterSpacing: 0.4,
                   flexShrink: 0,
                 }}
               >
-                A living map of the journey — roots, branches, and the projects
-                they bore.
+                A living Yggdrasil of engineering craft — roots, branches, and the projects they bore.
               </Typography>
             )}
 
-            {/* toolbar: search + category filters */}
+            {/* Glass toolbar: view toggle + search + branch filters */}
             <Box
               sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 1,
-                mb: 1.5,
-                justifyContent: "center",
-                alignItems: "center",
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 0.9,
+                mb: 1.25,
+                justifyContent: 'center',
+                alignItems: 'center',
                 flexShrink: 0,
               }}
             >
               {!isMobile && (
-                <Tooltip title={disableTreeView ? "Switch to the interactive tree" : "Switch to a simple list view"}>
+                <Tooltip
+                  title={
+                    disableTreeView
+                      ? 'Switch to the interactive Yggdrasil tree'
+                      : 'Switch to a simple card list view'
+                  }
+                >
                   <Chip
-                    label="Simple View"
-                    size="medium"
+                    icon={
+                      disableTreeView ? (
+                        <AccountTreeIcon sx={{ fontSize: 16 }} />
+                      ) : (
+                        <ViewAgendaIcon sx={{ fontSize: 16 }} />
+                      )
+                    }
+                    label={disableTreeView ? 'Tree View' : 'Simple View'}
+                    size="small"
                     clickable
                     onClick={() => setDisableTreeView((prev) => !prev)}
                     aria-pressed={disableTreeView}
                     sx={{
-                      fontFamily: "monospace",
+                      fontFamily: 'monospace',
                       fontWeight: 700,
-                      fontSize: "0.9rem",
-                      height: 40,
-                      px: 1,
-                      color: disableTreeView ? "#0b0e1c" : "#7c9fff",
-                      backgroundColor: disableTreeView ? "#7c9fff" : "rgba(124,159,255,0.1)",
-                      border: "2px solid #7c9fff",
-                      boxShadow: disableTreeView ? "0 0 16px rgba(124,159,255,0.7)" : "none",
-                      transition: "all 0.2s ease",
-                      "&:hover": {
-                        backgroundColor: disableTreeView ? "#7c9fff" : "rgba(124,159,255,0.2)",
-                        boxShadow: "0 0 16px rgba(124,159,255,0.5)",
+                      fontSize: '0.74rem',
+                      height: 32,
+                      px: 0.5,
+                      color: disableTreeView ? (isDark ? '#0b0e1c' : '#fff') : isDark ? '#93c5fd' : '#1d4ed8',
+                      backgroundColor: disableTreeView
+                        ? isDark
+                          ? '#7c9fff'
+                          : '#2563eb'
+                        : isDark
+                          ? 'rgba(124,159,255,0.12)'
+                          : 'rgba(37,99,235,0.08)',
+                      border: `1px solid ${isDark ? 'rgba(124,159,255,0.5)' : 'rgba(37,99,235,0.4)'}`,
+                      backdropFilter: 'blur(12px)',
+                      '& .MuiChip-icon': { color: 'inherit' },
+                      '&:hover': {
+                        backgroundColor: disableTreeView
+                          ? isDark
+                            ? '#8fb0ff'
+                            : '#1d4ed8'
+                          : isDark
+                            ? 'rgba(124,159,255,0.22)'
+                            : 'rgba(37,99,235,0.16)',
                       },
                     }}
                   />
                 </Tooltip>
               )}
+
               <TextField
                 id="skills-search"
                 name="skills-search"
                 size="small"
-                placeholder="Search skills…"
+                placeholder="Search skills or roots…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 slotProps={{
-                  htmlInput: { "aria-label": "Search skills", autoComplete: "off" },
+                  htmlInput: { 'aria-label': 'Search skills or roots', autoComplete: 'off' },
                   input: {
                     startAdornment: (
                       <InputAdornment position="start">
-                        <SearchIcon fontSize="small" />
+                        <SearchIcon sx={{ fontSize: 16 }} />
                       </InputAdornment>
                     ),
                   },
                 }}
                 sx={{
-                  width: { xs: "100%", sm: 220 },
-                  "& .MuiInputBase-root": {
-                    fontFamily: "monospace",
-                    fontSize: ".75rem",
+                  width: { xs: '100%', sm: 215 },
+                  '& .MuiInputBase-root': {
+                    height: 32,
+                    borderRadius: 99,
+                    fontFamily: 'monospace',
+                    fontSize: '0.74rem',
+                    backgroundColor: isDark ? 'rgba(14, 18, 34, 0.55)' : 'rgba(255, 255, 255, 0.68)',
+                    backdropFilter: 'blur(12px)',
                   },
                 }}
               />
-              {treeData.branches.map((branch) => (
-                <Tooltip
-                  key={branch.id}
-                  title={
-                    activeBranch === branch.id
-                      ? "Show all"
-                      : `Focus ${branch.name}`
-                  }
-                >
-                  <Chip
-                    label={branch.name}
-                    size="small"
-                    clickable
-                    onClick={() =>
-                      setActiveBranch((cur) =>
-                        cur === branch.id ? null : branch.id,
-                      )
-                    }
-                    sx={{
-                      fontFamily: "monospace",
-                      color:
-                        activeBranch === branch.id ? "#0b0e1c" : branch.color,
-                      backgroundColor:
-                        activeBranch === branch.id
+
+              {treeData.branches.map((branch) => {
+                const active = activeBranch === branch.id
+                return (
+                  <Tooltip
+                    key={branch.id}
+                    title={active ? 'Show all domains' : `Focus ${branch.name}`}
+                  >
+                    <Chip
+                      label={branch.name}
+                      size="small"
+                      clickable
+                      onClick={() => setActiveBranch((cur) => (cur === branch.id ? null : branch.id))}
+                      sx={{
+                        fontFamily: 'monospace',
+                        fontSize: '0.72rem',
+                        fontWeight: active ? 700 : 500,
+                        height: 30,
+                        color: active ? '#0b0e1c' : isDark ? branch.color : 'text.primary',
+                        backgroundColor: active
                           ? branch.color
-                          : `${branch.color}14`,
-                      border: `1px solid ${branch.color}55`,
-                      "&:hover": {
-                        backgroundColor:
-                          activeBranch === branch.id
-                            ? branch.color
-                            : `${branch.color}2e`,
-                      },
-                    }}
-                  />
-                </Tooltip>
-              ))}
+                          : isDark
+                            ? `${branch.color}16`
+                            : `${branch.color}1c`,
+                        border: `1px solid ${active ? branch.color : `${branch.color}55`}`,
+                        backdropFilter: 'blur(10px)',
+                        boxShadow: active ? `0 0 14px ${branch.color}66` : 'none',
+                        transition: 'all 0.2s ease',
+                        '&:hover': {
+                          backgroundColor: active ? branch.color : `${branch.color}2e`,
+                        },
+                      }}
+                    />
+                  </Tooltip>
+                )
+              })}
             </Box>
 
-            {/* canvas mode: fills whatever vertical space remains after the toolbar/caption.
-                list mode: grows to its natural content height (no internal scrollbar). */}
+            {/* Full-width panoramic interactive canvas or responsive card list */}
             <Box
               sx={
                 useListLayout
-                  ? { width: "100%" }
-                  : { flex: 1, minHeight: 0, display: "flex", alignItems: "center", justifyContent: "center" }
+                  ? { width: '100%' }
+                  : {
+                      flex: 1,
+                      minHeight: 0,
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'stretch',
+                      justifyContent: 'stretch',
+                    }
               }
             >
               {useListLayout ? (
@@ -241,19 +277,15 @@ const KnowledgeTreeSection = () => {
             {!useListLayout && (
               <Typography
                 sx={{
-                  textAlign: "center",
-                  color: "text.primary",
+                  textAlign: 'center',
+                  color: 'text.secondary',
                   mt: 0.75,
-                  pb: 0.75,
-                  fontFamily: "monospace",
-                  fontSize: "0.70rem",
-                  opacity: 1,
+                  fontFamily: 'monospace',
+                  fontSize: '0.67rem',
                   flexShrink: 0,
                 }}
               >
-                scroll to zoom · drag to pan · click a branch name to collapse ·
-                double-click a branch to focus · double-click background to
-                reset
+                scroll to zoom · drag to pan · click a root to trace · click a branch to collapse · double-click a branch to focus · click any skill or lantern to inspect
               </Typography>
             )}
           </Box>
@@ -262,11 +294,16 @@ const KnowledgeTreeSection = () => {
 
       <DetailPanel
         skillId={selectedSkill}
-        onClose={() => setSelectedSkill(null)}
+        projectId={selectedProject}
+        onClose={() => {
+          setSelectedSkill(null)
+          setSelectedProject(null)
+        }}
         onSelectSkill={handleSelectSkill}
+        onSelectProject={handleSelectProject}
       />
     </Box>
-  );
-};
+  )
+}
 
-export default KnowledgeTreeSection;
+export default KnowledgeTreeSection

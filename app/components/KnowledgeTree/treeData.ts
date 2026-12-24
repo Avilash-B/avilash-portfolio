@@ -31,6 +31,9 @@ export interface ProjectLeaf {
   branchId: string // branch the leaf hangs from
   skills: string[] // skill ids used by the project
   description: string
+  extraTech?: string[] // additional technologies not plotted as separate tree nodes
+  github?: string
+  liveLink?: string
 }
 
 export interface RootNode {
@@ -55,6 +58,7 @@ export const treeData: TreeData = {
     { id: 'csharp', name: 'C#' },
     { id: 'javascript', name: 'JavaScript' },
     { id: 'typescript-root', name: 'TypeScript' },
+    { id: 'python-root', name: 'Python' },
     { id: 'sql', name: 'SQL' },
     { id: 'git', name: 'Git' },
     { id: 'html', name: 'HTML' },
@@ -66,19 +70,19 @@ export const treeData: TreeData = {
       id: 'frontend',
       name: 'Frontend',
       color: '#4fc3f7',
-      skills: ['react', 'typescript', 'mui', 'vite', 'tanstack-query'],
+      skills: ['react', 'typescript', 'mui', 'vite', 'tanstack-query', 'nextjs'],
     },
     {
       id: 'backend',
       name: 'Backend',
       color: '#9575cd',
-      skills: ['dotnet', 'aspnet-core', 'postgresql', 'kafka', 'redis'],
+      skills: ['dotnet', 'aspnet-core', 'postgresql', 'kafka', 'redis', 'python'],
     },
     {
       id: 'architecture',
       name: 'Architecture',
       color: '#4dd0e1',
-      skills: ['clean-architecture', 'cqrs', 'event-driven', 'microservices', 'background-workers'],
+      skills: ['clean-architecture', 'cqrs', 'event-driven', 'microservices', 'background-workers', 'a2a-protocol'],
     },
     {
       id: 'cloud-devops',
@@ -90,7 +94,7 @@ export const treeData: TreeData = {
       id: 'ai-engineering',
       name: 'AI Engineering',
       color: '#f06292',
-      skills: ['claude-code', 'github-copilot', 'cursor', 'windsurf', 'kiro'],
+      skills: ['claude-code', 'github-copilot', 'cursor', 'windsurf', 'kiro', 'langgraph', 'langchain', 'litellm'],
     },
   ],
 
@@ -99,13 +103,13 @@ export const treeData: TreeData = {
       id: 'react', name: 'React', branchId: 'frontend', years: 5, proficiency: 92,
       description: 'Primary UI library for building component-driven, performant interfaces.',
       favoriteFeatures: ['Hooks', 'Concurrent rendering', 'Server components'],
-      projects: ['rx-vector', 'portfolio'], relatedSkills: ['typescript', 'mui', 'tanstack-query', 'vite'],
+      projects: ['rx-vector', 'patient-drug-manager', 'crm-ota', 'portfolio'], relatedSkills: ['typescript', 'mui', 'tanstack-query', 'vite'],
     },
     typescript: {
       id: 'typescript', name: 'TypeScript', branchId: 'frontend', years: 6, proficiency: 94,
       description: 'Strict typing across the whole stack, from UI state to API contracts.',
       favoriteFeatures: ['Discriminated unions', 'Generics', 'Type inference'],
-      projects: ['rx-vector', 'intermex', 'portfolio'], relatedSkills: ['react', 'dotnet'],
+      projects: ['rx-vector', 'patient-drug-manager', 'intermex', 'portfolio'], relatedSkills: ['react', 'dotnet'],
     },
     mui: {
       id: 'mui', name: 'MUI', branchId: 'frontend', years: 4, proficiency: 88,
@@ -125,36 +129,48 @@ export const treeData: TreeData = {
       favoriteFeatures: ['Query invalidation', 'Optimistic updates', 'Infinite queries'],
       projects: ['rx-vector'], relatedSkills: ['react', 'aspnet-core'],
     },
+    nextjs: {
+      id: 'nextjs', name: 'Next.js', branchId: 'frontend', years: 2, proficiency: 84,
+      description: 'React framework for full-stack web apps and AI chat interfaces.',
+      favoriteFeatures: ['App Router', 'Streaming UI', 'Server & client components'],
+      projects: ['idp-agentic-chat', 'portfolio'], relatedSkills: ['react', 'typescript'],
+    },
 
     dotnet: {
       id: 'dotnet', name: '.NET', branchId: 'backend', years: 8, proficiency: 95,
       description: 'Core platform for high-throughput backend services.',
       favoriteFeatures: ['Minimal APIs', 'Source generators', 'Span<T> performance'],
-      projects: ['rx-vector', 'intermex'], relatedSkills: ['aspnet-core', 'clean-architecture'],
+      projects: ['rx-vector', 'patient-drug-manager', 'intermex', 'sky-api', 'crm-non-profit', 'remote-meter-middleware', 'crm-ota', 'abandon-cart-tracker', 'loyalty-rewards'], relatedSkills: ['aspnet-core', 'clean-architecture'],
     },
     'aspnet-core': {
       id: 'aspnet-core', name: 'ASP.NET Core', branchId: 'backend', years: 7, proficiency: 93,
       description: 'REST APIs, middleware pipelines and real-time services.',
       favoriteFeatures: ['Middleware pipeline', 'DI container', 'SignalR'],
-      projects: ['rx-vector', 'intermex'], relatedSkills: ['dotnet', 'postgresql', 'cqrs'],
+      projects: ['rx-vector', 'intermex', 'sky-api'], relatedSkills: ['dotnet', 'postgresql', 'cqrs'],
     },
     postgresql: {
       id: 'postgresql', name: 'PostgreSQL', branchId: 'backend', years: 5, proficiency: 88,
       description: 'Relational store of choice: JSONB, window functions, partitioning.',
       favoriteFeatures: ['JSONB', 'CTEs', 'Logical replication'],
-      projects: ['rx-vector'], relatedSkills: ['aspnet-core', 'kafka'],
+      projects: ['rx-vector', 'patient-drug-manager', 'remote-meter-middleware'], relatedSkills: ['aspnet-core', 'kafka'],
     },
     kafka: {
       id: 'kafka', name: 'Kafka', branchId: 'backend', years: 4, proficiency: 84,
       description: 'Event backbone for asynchronous, decoupled service communication.',
       favoriteFeatures: ['Consumer groups', 'Exactly-once semantics', 'Compacted topics'],
-      projects: ['intermex'], relatedSkills: ['event-driven', 'postgresql', 'microservices'],
+      projects: ['intermex', 'patient-drug-manager', 'remote-meter-middleware'], relatedSkills: ['event-driven', 'postgresql', 'microservices'],
     },
     redis: {
       id: 'redis', name: 'Redis', branchId: 'backend', years: 4, proficiency: 85,
       description: 'Caching, distributed locks and pub/sub for hot paths.',
       favoriteFeatures: ['Pub/Sub', 'Sorted sets', 'Lua scripting'],
-      projects: ['intermex', 'rx-vector'], relatedSkills: ['aspnet-core', 'microservices'],
+      projects: ['intermex', 'rx-vector', 'crm-ota'], relatedSkills: ['aspnet-core', 'microservices'],
+    },
+    python: {
+      id: 'python', name: 'Python', branchId: 'backend', years: 2, proficiency: 82,
+      description: 'Backend language powering agentic AI services and tool orchestration.',
+      favoriteFeatures: ['Async IO', 'Type hints', 'AI ecosystem'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langgraph', 'langchain', 'litellm', 'a2a-protocol'],
     },
 
     'clean-architecture': {
@@ -173,7 +189,7 @@ export const treeData: TreeData = {
       id: 'event-driven', name: 'Event Driven', branchId: 'architecture', years: 5, proficiency: 86,
       description: 'Choreographed systems built on domain events and outbox patterns.',
       favoriteFeatures: ['Outbox pattern', 'Sagas', 'Idempotent consumers'],
-      projects: ['intermex'], relatedSkills: ['kafka', 'cqrs', 'microservices'],
+      projects: ['intermex', 'crm-ota'], relatedSkills: ['kafka', 'cqrs', 'microservices'],
     },
     microservices: {
       id: 'microservices', name: 'Microservices', branchId: 'architecture', years: 5, proficiency: 85,
@@ -185,14 +201,20 @@ export const treeData: TreeData = {
       id: 'background-workers', name: 'Background Workers', branchId: 'architecture', years: 6, proficiency: 89,
       description: 'Long-running processors, schedulers and queue consumers.',
       favoriteFeatures: ['Hosted services', 'Channels', 'Graceful shutdown'],
-      projects: ['rx-vector', 'intermex'], relatedSkills: ['dotnet', 'kafka', 'redis'],
+      projects: ['rx-vector', 'intermex', 'remote-meter-middleware', 'abandon-cart-tracker', 'loyalty-rewards'], relatedSkills: ['dotnet', 'kafka', 'redis'],
+    },
+    'a2a-protocol': {
+      id: 'a2a-protocol', name: 'A2A Protocol', branchId: 'architecture', years: 1, proficiency: 80,
+      description: 'Agent-to-Agent protocol for interoperable communication between autonomous IDP agents.',
+      favoriteFeatures: ['Agent discovery', 'Structured task delegation', 'Cross-agent messaging'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['microservices', 'event-driven', 'langgraph', 'python'],
     },
 
     docker: {
       id: 'docker', name: 'Docker', branchId: 'cloud-devops', years: 5, proficiency: 88,
       description: 'Containerised builds and runtime parity from dev to prod.',
       favoriteFeatures: ['Multi-stage builds', 'Compose', 'BuildKit caching'],
-      projects: ['rx-vector', 'intermex', 'portfolio'], relatedSkills: ['linux', 'coolify', 'microservices'],
+      projects: ['rx-vector', 'patient-drug-manager', 'intermex', 'remote-meter-middleware', 'portfolio'], relatedSkills: ['linux', 'coolify', 'microservices'],
     },
     linux: {
       id: 'linux', name: 'Linux', branchId: 'cloud-devops', years: 6, proficiency: 84,
@@ -204,7 +226,7 @@ export const treeData: TreeData = {
       id: 'azure', name: 'Azure', branchId: 'cloud-devops', years: 5, proficiency: 86,
       description: 'Cloud workloads: App Services, Functions, Service Bus, DevOps pipelines.',
       favoriteFeatures: ['App Services', 'Service Bus', 'Bicep IaC'],
-      projects: ['intermex'], relatedSkills: ['dotnet', 'docker'],
+      projects: ['intermex', 'sky-api', 'crm-non-profit'], relatedSkills: ['dotnet', 'docker'],
     },
     coolify: {
       id: 'coolify', name: 'Coolify', branchId: 'cloud-devops', years: 2, proficiency: 80,
@@ -249,13 +271,49 @@ export const treeData: TreeData = {
       favoriteFeatures: ['Spec workflows', 'Steering files', 'Agent hooks'],
       projects: ['portfolio'], relatedSkills: ['windsurf', 'claude-code'],
     },
+    langgraph: {
+      id: 'langgraph', name: 'LangGraph', branchId: 'ai-engineering', years: 1, proficiency: 82,
+      description: 'Stateful multi-agent orchestration for IDP workflows like ticket creation, access lookup, and leave requests.',
+      favoriteFeatures: ['Stateful graphs', 'Tool routing', 'Conditional edges'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langchain', 'litellm', 'python', 'a2a-protocol'],
+    },
+    langchain: {
+      id: 'langchain', name: 'LangChain', branchId: 'ai-engineering', years: 1, proficiency: 82,
+      description: 'Composable LLM chains, tools, and integrations backing conversational AI experiences.',
+      favoriteFeatures: ['Tool calling', 'Structured outputs', 'Runnable pipelines'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langgraph', 'litellm', 'python'],
+    },
+    litellm: {
+      id: 'litellm', name: 'LiteLLM', branchId: 'ai-engineering', years: 1, proficiency: 80,
+      description: 'Unified LLM gateway layer abstracting model providers, routing, and usage tracking.',
+      favoriteFeatures: ['Provider abstraction', 'Fallback routing', 'Unified API'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langchain', 'langgraph', 'python'],
+    },
   },
 
   projects: [
     {
+      id: 'idp-agentic-chat', name: 'IDP Agentic Chat', branchId: 'ai-engineering',
+      skills: ['langgraph', 'langchain', 'litellm', 'nextjs', 'python', 'a2a-protocol'],
+      description: 'Company AI chat experience for IDP needs like raising tickets, finding access, and applying for leaves over the A2A protocol.',
+    },
+    {
+      id: 'patient-drug-manager', name: 'Patient-Drug Manager', branchId: 'backend',
+      skills: ['dotnet', 'kafka', 'react', 'typescript', 'docker', 'postgresql'],
+      extraTech: ['C#', 'MongoDB', 'OpenSearch', 'AWS'],
+      description: 'Healthcare platform managing patient and drug records with .NET 8, Kafka, PostgreSQL, and React.',
+    },
+    {
       id: 'rx-vector', name: 'Rx Vector', branchId: 'backend',
       skills: ['react', 'typescript', 'mui', 'vite', 'tanstack-query', 'dotnet', 'aspnet-core', 'postgresql', 'redis', 'clean-architecture', 'background-workers', 'docker', 'linux', 'coolify', 'cloudflare', 'claude-code', 'cursor'],
       description: 'Full-stack pharmacy platform with a .NET core and a React front-end.',
+    },
+    {
+      id: 'crm-ota', name: 'CRM for OTA', branchId: 'backend',
+      skills: ['dotnet', 'redis', 'react', 'event-driven'],
+      extraTech: ['C#', 'SQL Server', 'RabbitMQ', 'NUnit'],
+      description: 'Online travel agency CRM built on .NET Core, Redis, SQL Server, RabbitMQ, and React.',
+      liveLink: 'https://www.cheapoair.com/profiles/#/my-account/my-details',
     },
     {
       id: 'intermex', name: 'Intermex', branchId: 'architecture',
@@ -263,9 +321,46 @@ export const treeData: TreeData = {
       description: 'Event-driven remittance microservices processing high-volume transactions.',
     },
     {
+      id: 'remote-meter-middleware', name: 'Remote Meter Middleware', branchId: 'architecture',
+      skills: ['dotnet', 'docker', 'postgresql', 'kafka', 'background-workers'],
+      extraTech: ['C#', 'Hangfire', 'xUnit'],
+      description: 'Distributed metering middleware powered by .NET Core, Kafka, PostgreSQL, Docker, and Hangfire.',
+      liveLink: 'https://www.securemeters.com/',
+    },
+    {
+      id: 'loyalty-rewards', name: 'Loyalty Rewards', branchId: 'architecture',
+      skills: ['dotnet', 'background-workers'],
+      extraTech: ['C#', 'SQL Server', 'Windows Jobs', 'NUnit', 'Backbone.js'],
+      description: 'Travel rewards and redemption platform built on .NET Framework, SQL Server, Windows Jobs, and Backbone.js.',
+      liveLink: 'https://www.cheapoair.com/profiles/#/my-rewards/redeem',
+    },
+    {
+      id: 'sky-api', name: 'SKY API', branchId: 'cloud-devops',
+      skills: ['dotnet', 'aspnet-core', 'azure'],
+      extraTech: ['C#', 'Cosmos DB', 'xUnit', 'Angular', 'SQL Server'],
+      description: 'Public CRM API platform built on .NET 8, Azure, Cosmos DB, Angular, and SQL Server.',
+      liveLink: 'https://developer.blackbaud.com/skyapi/products/crm',
+    },
+    {
+      id: 'crm-non-profit', name: 'CRM for Non-Profit', branchId: 'cloud-devops',
+      skills: ['dotnet', 'azure'],
+      extraTech: ['C#', 'VB.NET', 'SQL Server', 'xUnit', 'MsTest'],
+      description: 'Enterprise CRM suite serving non-profit organizations on .NET, Azure, and SQL Server.',
+      liveLink: 'https://www.blackbaud.com/products/blackbaud-crm',
+    },
+    {
       id: 'portfolio', name: 'Portfolio Website', branchId: 'frontend',
-      skills: ['react', 'typescript', 'mui', 'docker', 'linux', 'coolify', 'cloudflare', 'claude-code', 'windsurf', 'kiro'],
+      skills: ['react', 'typescript', 'mui', 'nextjs', 'docker', 'linux', 'coolify', 'cloudflare', 'claude-code', 'windsurf', 'kiro'],
+      extraTech: ['Node.js', '.NET 8', 'C#', 'PostgreSQL'],
       description: 'This site: Next.js, MUI, a Three.js shader background and a living knowledge tree.',
+      github: 'https://github.com/Avilash-B/avilash-portfolio',
+    },
+    {
+      id: 'abandon-cart-tracker', name: 'Abandon Cart Tracker', branchId: 'frontend',
+      skills: ['dotnet', 'background-workers'],
+      extraTech: ['C#', 'MongoDB', 'GTM', 'JavaScript', 'NUnit'],
+      description: 'E-commerce cart recovery tracker using .NET Core, MongoDB, Google Tag Manager, and JavaScript.',
+      liveLink: 'https://www.cheapoair.com/',
     },
   ],
 }
