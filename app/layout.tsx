@@ -217,7 +217,7 @@ export default function RootLayout({
         {/* <meta name="pinterest-rich-pin" content="true" /> */}
         <meta name="theme-color" content="#1976d2" />
         <meta name="msapplication-TileColor" content="#1976d2" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Avilash Bharti" />
 

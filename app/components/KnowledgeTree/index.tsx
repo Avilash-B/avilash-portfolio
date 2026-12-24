@@ -15,7 +15,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { treeData } from "./treeData";
 import { DISABLE_TREE_VIEW } from "./config";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/layout";
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/containerLayout";
 import KnowledgeTree from "./KnowledgeTree";
 import MobileTree from "./MobileTree";
 import DetailPanel from "./DetailPanel";
@@ -47,13 +47,20 @@ const KnowledgeTreeSection = () => {
       return next;
     });
 
+  const handleSelectSkill = (id: string) => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    setSelectedSkill(id);
+  };
+
   const treeProps = {
     isVisible,
     query,
     activeBranch,
     collapsed,
     onToggleBranch: toggleBranch,
-    onSelectSkill: setSelectedSkill,
+    onSelectSkill: handleSelectSkill,
   };
 
   return (
@@ -67,7 +74,7 @@ const KnowledgeTreeSection = () => {
         // own content behind an internal scrollbar.
         height: useListLayout ? "auto" : "100vh",
         minHeight: "100vh",
-        pt: { xs: 10, md: 6 },
+        pt: { xs: 10, md: "88px" },
         // pb: 2,
         display: "flex",
         flexDirection: "column",
@@ -124,46 +131,52 @@ const KnowledgeTreeSection = () => {
                 flexShrink: 0,
               }}
             >
-              <Tooltip title={disableTreeView ? "Switch to the interactive tree" : "Switch to a simple list view"}>
-                <Chip
-                  label="Simple View"
-                  size="medium"
-                  clickable
-                  onClick={() => setDisableTreeView((prev) => !prev)}
-                  aria-pressed={disableTreeView}
-                  sx={{
-                    fontFamily: "monospace",
-                    fontWeight: 700,
-                    fontSize: "0.9rem",
-                    height: 40,
-                    px: 1,
-                    color: disableTreeView ? "#0b0e1c" : "#7c9fff",
-                    backgroundColor: disableTreeView ? "#7c9fff" : "rgba(124,159,255,0.1)",
-                    border: "2px solid #7c9fff",
-                    boxShadow: disableTreeView ? "0 0 16px rgba(124,159,255,0.7)" : "none",
-                    transition: "all 0.2s ease",
-                    "&:hover": {
-                      backgroundColor: disableTreeView ? "#7c9fff" : "rgba(124,159,255,0.2)",
-                      boxShadow: "0 0 16px rgba(124,159,255,0.5)",
-                    },
-                  }}
-                />
-              </Tooltip>
+              {!isMobile && (
+                <Tooltip title={disableTreeView ? "Switch to the interactive tree" : "Switch to a simple list view"}>
+                  <Chip
+                    label="Simple View"
+                    size="medium"
+                    clickable
+                    onClick={() => setDisableTreeView((prev) => !prev)}
+                    aria-pressed={disableTreeView}
+                    sx={{
+                      fontFamily: "monospace",
+                      fontWeight: 700,
+                      fontSize: "0.9rem",
+                      height: 40,
+                      px: 1,
+                      color: disableTreeView ? "#0b0e1c" : "#7c9fff",
+                      backgroundColor: disableTreeView ? "#7c9fff" : "rgba(124,159,255,0.1)",
+                      border: "2px solid #7c9fff",
+                      boxShadow: disableTreeView ? "0 0 16px rgba(124,159,255,0.7)" : "none",
+                      transition: "all 0.2s ease",
+                      "&:hover": {
+                        backgroundColor: disableTreeView ? "#7c9fff" : "rgba(124,159,255,0.2)",
+                        boxShadow: "0 0 16px rgba(124,159,255,0.5)",
+                      },
+                    }}
+                  />
+                </Tooltip>
+              )}
               <TextField
+                id="skills-search"
+                name="skills-search"
                 size="small"
                 placeholder="Search skills…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                inputProps={{ "aria-label": "Search skills" }}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <SearchIcon fontSize="small" />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  htmlInput: { "aria-label": "Search skills", autoComplete: "off" },
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 sx={{
-                  width: 220,
+                  width: { xs: "100%", sm: 220 },
                   "& .MuiInputBase-root": {
                     fontFamily: "monospace",
                     fontSize: ".75rem",
@@ -250,7 +263,7 @@ const KnowledgeTreeSection = () => {
       <DetailPanel
         skillId={selectedSkill}
         onClose={() => setSelectedSkill(null)}
-        onSelectSkill={setSelectedSkill}
+        onSelectSkill={handleSelectSkill}
       />
     </Box>
   );

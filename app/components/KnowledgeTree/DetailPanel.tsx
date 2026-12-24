@@ -32,14 +32,16 @@ const DetailPanel = ({ skillId, onClose, onSelectSkill }: DetailPanelProps) => {
       anchor="right"
       open={!!skill}
       onClose={onClose}
-      PaperProps={{
-        sx: {
-          width: { xs: '100%', sm: 420 },
-          backgroundColor: 'rgba(10, 14, 28, 0.92)',
-          backdropFilter: 'blur(24px) saturate(160%)',
-          borderLeft: '1px solid rgba(255,255,255,0.1)',
-          backgroundImage: 'none',
-          p: 3,
+      slotProps={{
+        paper: {
+          sx: {
+            width: { xs: '100%', sm: 420 },
+            backgroundColor: 'rgba(10, 14, 28, 0.92)',
+            backdropFilter: 'blur(24px) saturate(160%)',
+            borderLeft: '1px solid rgba(255,255,255,0.1)',
+            backgroundImage: 'none',
+            p: 3,
+          },
         },
       }}
     >

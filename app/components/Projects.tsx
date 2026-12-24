@@ -13,7 +13,7 @@ import {
 import { Launch, GitHub } from "@mui/icons-material"
 import { useScrollAnimation } from "../hooks/useScrollAnimation"
 import { glassSx, glassHoverSx } from "../styles/glass"
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/containerLayout"
 
 const Projects = () => {
   const [visibleCards, setVisibleCards] = useState<boolean[]>([])
@@ -165,25 +165,17 @@ const Projects = () => {
               {projects.map((project, index) => (
                 <Box
                   key={project.title}
+                  ref={(el: HTMLDivElement | null) => {
+                    cardRefs.current[index] = el
+                  }}
+                  data-index={index}
                   sx={{
                     width: '100%',
                     display: 'flex',
                     justifyContent: 'center',
-                    transform: visibleCards[index] 
-                      ? 'translateX(0)' 
-                      : {
-                          xs: `translateY(${index % 2 === 0 ? '50px' : '-50px'})`,
-                          sm: `translateX(${index % 2 === 0 ? '-100%' : '100%'})`
-                        },
-                    opacity: visibleCards[index] ? 1 : 0,
-                    transition: `all ${300 + index * 100}ms ease-in-out`,
                   }}
                 >
                   <Card
-                    ref={(el) => {
-                      cardRefs.current[index] = el
-                    }}
-                    data-index={index}
                     elevation={3}
                     sx={(theme) => ({
                       ...glassSx(theme),
@@ -193,9 +185,16 @@ const Projects = () => {
                       display: 'flex',
                       flexDirection: 'column',
                       borderRadius: 4,
-                      transition: 'all 0.3s ease-in-out',
+                      transform: visibleCards[index]
+                        ? 'translateX(0)'
+                        : {
+                            xs: `translateY(${index % 2 === 0 ? '40px' : '-40px'})`,
+                            sm: `translateX(${index % 2 === 0 ? '-60px' : '60px'})`,
+                          },
+                      opacity: visibleCards[index] ? 1 : 0,
+                      transition: `opacity ${300 + index * 80}ms ease-in-out, transform ${300 + index * 80}ms ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.3s ease-in-out, border-color 0.3s ease-in-out`,
                       '&:hover': {
-                        transform: 'translateY(-4px)',
+                        transform: visibleCards[index] ? 'translateY(-4px)' : undefined,
                         boxShadow: 6,
                         ...glassHoverSx(theme),
                       },
@@ -249,7 +248,7 @@ const Projects = () => {
                       )}
 
                       <Box sx={{ minHeight: '120px', mb: 2 }}>
-                        <Stack direction="row" flexWrap="wrap" gap={1}>
+                        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
                           {project.technologies.map((tech) => (
                             <Chip
                               key={tech}
@@ -265,9 +264,12 @@ const Projects = () => {
 
                     <Stack
                       direction="row"
-                      justifyContent={project.liveLink ? "space-between" : "flex-end"}
-                      alignItems="center"
-                      sx={{ mt: 'auto' }}
+                      sx={{
+                        justifyContent: 'flex-start',
+                        alignItems: 'center',
+                        gap: 2,
+                        mt: 'auto',
+                      }}
                     >
                       {project.liveLink && (
                         <Link

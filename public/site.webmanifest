@@ -19,16 +19,6 @@
       "type": "image/png"
     },
     {
-      "src": "/favicon48.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/favicon48.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
       "src": "/favicon.ico",
       "sizes": "48x48",
       "type": "image/x-icon"

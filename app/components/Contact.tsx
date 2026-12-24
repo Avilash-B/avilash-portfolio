@@ -14,7 +14,7 @@ import {
 import { Email, LocationOn } from "@mui/icons-material"
 import { useScrollAnimation } from "../hooks/useScrollAnimation"
 import { glassSx, glassHoverSx } from "../styles/glass"
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/containerLayout"
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -197,8 +197,10 @@ const Contact = () => {
                   <Stack spacing={3} sx={{ width: '100%' }}>
                     <TextField
                       fullWidth
+                      id="contact-name"
                       label="Name"
                       name="name"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -206,9 +208,11 @@ const Contact = () => {
                     />
                     <TextField
                       fullWidth
+                      id="contact-email"
                       label="Email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -216,8 +220,10 @@ const Contact = () => {
                     />
                     <TextField
                       fullWidth
+                      id="contact-message"
                       label="Message"
                       name="message"
+                      autoComplete="off"
                       multiline
                       rows={4}
                       value={formData.message}

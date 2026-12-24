@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useLayoutEffect, useRef } from "react"
 import { Box, Container, Fade, Grid, Stack } from "@mui/material"
 import { useScrollAnimation } from "../../hooks/useScrollAnimation"
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/layout"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../../styles/containerLayout"
 import ProfileCard from "./ProfileCard"
 import StatCard from "./StatCard"
 import BioCards from "./BioCards"
@@ -80,9 +80,9 @@ const Home: React.FC = () => {
             <Grid
               container
               spacing={{ xs: 2, md: 2, lg: 3 }}
-              alignItems="stretch"
               ref={gridContainerRef}
               sx={(theme) => ({
+                alignItems: 'stretch',
                 flexWrap: { xs: "wrap", md: "nowrap" },
                 minHeight: {
                   md: 'min(calc(100vh - clamp(92px, 10vh, 108px) - 80px), 740px)',

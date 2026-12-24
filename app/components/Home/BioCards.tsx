@@ -55,7 +55,7 @@ const DraggablePaper = ({ children, sx = {} }: { children: React.ReactNode; sx?:
 }
 
 const BioCards = ({ age }: { age: string }) => (
-  <Stack sx={{ width: '100%', height: '100%', gap: { xs: 2, md: 'clamp(12px, 2vh, 22px)' } }} alignItems="stretch">
+  <Stack sx={{ width: '100%', height: '100%', gap: { xs: 2, md: 'clamp(12px, 2vh, 22px)' }, alignItems: 'stretch' }}>
     <DraggablePaper sx={{ flex: 1 }}>
       <Box
         component="pre"

@@ -76,7 +76,15 @@ const MobileTree = ({
               animate={isVisible ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: compact ? -16 : 0, y: compact ? 0 : 12 }}
               transition={{ delay: prefersReducedMotion ? 0 : bi * 0.1, duration: prefersReducedMotion ? 0 : 0.5 }}
             >
-              <Box sx={compact ? { mb: 2 } : (theme) => ({ ...glassSx(theme), borderRadius: 3, p: 2, height: '100%' })}>
+              <Box
+                sx={(theme) => ({
+                  ...glassSx(theme),
+                  borderRadius: 3,
+                  p: compact ? 1.5 : 2,
+                  mb: compact ? 2 : 0,
+                  height: compact ? 'auto' : '100%',
+                })}
+              >
                 <Box
                   onClick={() => onToggleBranch(branch.id)}
                   role="button"
@@ -88,7 +96,11 @@ const MobileTree = ({
                   sx={{ display: 'flex', alignItems: 'center', gap: 1, cursor: 'pointer' }}
                 >
                   <Box sx={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: branch.color, boxShadow: `0 0 10px ${branch.color}` }} />
-                  <Typography sx={{ fontFamily: 'monospace', fontWeight: 700, color: branch.color, fontSize: compact ? '1rem' : '1.05rem' }}>
+                  <Typography sx={{
+                    fontFamily: 'monospace', fontWeight: 700, color: branch.color,
+                    fontSize: compact ? '1rem' : '1.05rem',
+                    textShadow: '0 1px 4px rgba(0, 0, 0, 0.35)',
+                  }}>
                     {branch.name}
                   </Typography>
                   <IconButton size="small" aria-hidden tabIndex={-1} sx={{
