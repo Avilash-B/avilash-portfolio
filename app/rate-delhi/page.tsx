@@ -12,6 +12,7 @@ export default function PricingDelhiPage() {
       <link
         href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
         rel="stylesheet"
+        precedence="default"
       />
       <div className="pricing-delhi">
         <div className="sheet">
@@ -66,7 +67,7 @@ export default function PricingDelhiPage() {
               <span>Pages, gallery, contact, WhatsApp/Maps — no login, no backend</span>
             </div>
             <div className="price">
-              ₹25,000 / year<small>Deployment, Uptime, Server Maintainance</small>
+              ₹25,000 / year<small>Deployment, Uptime, Server Maintenance</small>
             </div>
           </div>
           <div className="row">
@@ -75,7 +76,7 @@ export default function PricingDelhiPage() {
               <span>You can log in and update your own menu, products or content — data kept safely on the server</span>
             </div>
             <div className="price">
-              ₹35,000 – ₹45,000 / year<small>Deployment, Uptime, Server Maintainance</small>
+              ₹35,000 – ₹45,000 / year<small>Deployment, Uptime, Server Maintenance</small>
             </div>
           </div>
           <div className="row">
@@ -84,7 +85,7 @@ export default function PricingDelhiPage() {
               <span>Customers can pay or book online — highest tier of monitoring &amp; support</span>
             </div>
             <div className="price">
-              ₹45,000 – ₹60,000 / year<small>Deployment, Uptime, Server Maintainancee</small>
+              ₹45,000 – ₹60,000 / year<small>Deployment, Uptime, Server Maintenance</small>
             </div>
           </div>
           <div
@@ -162,7 +163,7 @@ export default function PricingDelhiPage() {
           </div>
           <p className="urgnote">
             Urgent surcharge applies on top of the edit or feature charge, subject to feasibility. Hours to be
-            calucated for working hours only.
+            calculated for working hours only.
           </p>
 
           <div className="terms">

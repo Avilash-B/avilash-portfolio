@@ -5,7 +5,7 @@ import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import SchoolIcon from "@mui/icons-material/School";
 import { glassSx, glassHoverSx } from "../styles/glass";
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout";
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/containerLayout";
 import { TreeItem, TreeTrunk, useTreeAnimation } from "./Common/VerticalTree";
 
 const educations = [
@@ -36,22 +36,19 @@ const Education = () => {
     <Box
       component="section"
       id="education"
-      py={10}
-      sx={{ minHeight: '100vh' }}
+      sx={{ py: 10, minHeight: '100vh' }}
     >
       <Container maxWidth={SITE_CONTAINER_MAX_WIDTH} sx={{ px: SITE_CONTAINER_PX }}>
         <Typography
           variant="h3"
           align="center"
-          fontWeight="bold"
           gutterBottom
-          fontFamily="monospace"
-          sx={{ color: 'text.primary' }}
+          sx={{ fontWeight: 'bold', fontFamily: 'monospace', color: 'text.primary' }}
         >
           Education
         </Typography>
 
-        <Box mt={6} sx={{ position: 'relative' }}>
+        <Box sx={{ mt: 6, position: 'relative' }}>
           <TreeTrunk treeVisible={treeVisible} />
 
           {educations.map((edu, idx) => (
@@ -78,22 +75,21 @@ const Education = () => {
                 })}
               >
                 <CardContent>
-                  <Box display="flex" alignItems="center" mb={1.5}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
                     <SchoolIcon color="primary" sx={{ mr: 1 }} />
                     <Typography
                       variant="h6"
                       component="div"
-                      fontWeight="medium"
                       color="text.primary"
-                      fontFamily="monospace"
+                      sx={{ fontWeight: 'medium', fontFamily: 'monospace' }}
                     >
                       {edu.degree}
                     </Typography>
                   </Box>
                   <Typography
                     variant="body1"
-                    mb={0.5}
                     color="text.secondary"
+                    sx={{ mb: 0.5 }}
                   >
                     {edu.institution}
                   </Typography>

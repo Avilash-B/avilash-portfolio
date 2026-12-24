@@ -18,7 +18,7 @@ const DarkModeToggle: React.FC<DarkModeToggleProps> = ({ toggleDarkMode, isDarkM
         position: 'fixed',
         bottom: 16,
         right: 26,
-        zIndex: 1400,
+        zIndex: 1150,
         transition: 'all 0.3s ease-in-out',
         '&:hover': {
           transform: 'scale(1.1)',

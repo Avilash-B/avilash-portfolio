@@ -51,7 +51,7 @@ const ProfileCard = ({ onComplete }: { onComplete?: () => void }) => {
     </Box>
 
     <Box sx={{ color: 'text.primary', flexShrink: 0 }}>
-      <Stack direction="row" alignItems="center" justifyContent="center" sx={{ gap: { xs: 1.2, md: 'clamp(4px, 0.8vw, 12px)' } }}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'center', gap: { xs: 1.2, md: 'clamp(4px, 0.8vw, 12px)' } }}>
         <SocialLink href="https://www.linkedin.com/in/avilashbharti" icon={<LinkedIn />} label="LinkedIn" />
         <SocialLink href="https://github.com/avilash-b" icon={<GitHub />} label="GitHub" />
         <SocialLink href="https://www.instagram.com/avilash_bharti" icon={<Instagram />} label="Instagram" />

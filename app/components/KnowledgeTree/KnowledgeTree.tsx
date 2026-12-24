@@ -5,7 +5,7 @@ import { treeData } from './treeData'
 import {
   VIEW_W, VIEW_H, GROUND, TRUNK_BASE, TRUNK_TOP,
   trunkPath, rootLayouts, branchLayouts, skillPositions, leafPositions, connectionPath,
-} from './layout'
+} from './treeLayout'
 import SkillCard from './SkillCard'
 
 interface KnowledgeTreeProps {
@@ -26,12 +26,14 @@ const prand = (seed: number) => {
   return s - Math.floor(s)
 }
 
+const r2 = (n: number) => Math.round(n * 100) / 100
+
 const PARTICLES = Array.from({ length: 22 }, (_, i) => ({
-  x: 120 + prand(i) * 760,
-  y: 120 + prand(i + 40) * 520,
-  r: 1 + prand(i + 80) * 2,
-  dur: 6 + prand(i + 120) * 8,
-  delay: prand(i + 160) * 6,
+  x: r2(120 + prand(i) * 760),
+  y: r2(120 + prand(i + 40) * 520),
+  r: r2(1 + prand(i + 80) * 2),
+  dur: r2(6 + prand(i + 120) * 8),
+  delay: r2(prand(i + 160) * 6),
 }))
 
 const KnowledgeTree = ({
@@ -140,8 +142,6 @@ const KnowledgeTree = ({
       moved = false
       lastX = e.clientX
       lastY = e.clientY
-      el.setPointerCapture(e.pointerId)
-      setIsDragging(true)
     }
     const onMove = (e: PointerEvent) => {
       if (!active) return
@@ -150,7 +150,11 @@ const KnowledgeTree = ({
       const dx = e.clientX - lastX
       const dy = e.clientY - lastY
       if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return
-      moved = true
+      if (!moved) {
+        moved = true
+        try { el.setPointerCapture(e.pointerId) } catch {}
+        setIsDragging(true)
+      }
       lastX = e.clientX
       lastY = e.clientY
       setView((v) => ({ ...v, x: v.x + dx * scale, y: v.y + dy * scale }))
@@ -432,7 +436,7 @@ const KnowledgeTree = ({
                         style={{ cursor: 'pointer' }}
                         tabIndex={0}
                         role="button"
-                        aria-label={`${sdata.name}, ${sdata.years} years experience. Enter for details.`}
+                        aria-label={`${sdata.name}, ${sdata.years} ${sdata.years === 1 ? 'year' : 'years'} experience. Enter for details.`}
                         onMouseEnter={() => setHoveredSkill(skill.id)}
                         onMouseLeave={() => setHoveredSkill(null)}
                         onFocus={() => setHoveredSkill(skill.id)}
@@ -452,7 +456,13 @@ const KnowledgeTree = ({
                           x={skill.pos.x} y={skill.pos.y - 12} textAnchor="middle"
                           fontSize={lit ? 13.5 : 12} fontFamily="monospace"
                           fontWeight={lit ? 700 : 500}
-                          fill={highContrast ? '#fff' : lit ? data.color : 'rgba(210, 222, 255, 0.85)'}
+                          fill={highContrast ? '#fff' : lit ? data.color : 'rgba(210, 222, 255, 0.9)'}
+                          style={{
+                            paintOrder: 'stroke',
+                            stroke: 'rgba(8, 11, 24, 0.88)',
+                            strokeWidth: 4,
+                            strokeLinejoin: 'round',
+                          }}
                         >
                           {sdata.name}
                         </text>
@@ -542,7 +552,7 @@ const KnowledgeTree = ({
       {/* floating skill card */}
       <AnimatePresence>
         {cardFor && cardBranch && cardPx && (
-          <SkillCard skill={cardFor} color={cardBranch.color} x={cardPx.x} y={cardPx.y} />
+          <SkillCard key={cardFor.id} skill={cardFor} color={cardBranch.color} x={cardPx.x} y={cardPx.y} />
         )}
       </AnimatePresence>
     </Box>

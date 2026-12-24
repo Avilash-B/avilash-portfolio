@@ -124,12 +124,14 @@ const VantaBackground: React.FC<VantaBackgroundProps> = ({ darkMode }) => {
     window.addEventListener("pointermove", handlePointerMove)
 
     let frameId: number
-    const clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
 
-    const animate = () => {
+    const animate = (timestamp?: number) => {
       frameId = requestAnimationFrame(animate)
+      timer.update(timestamp)
       if (!reduceMotion) {
-        material.uniforms.uTime.value += clock.getDelta()
+        material.uniforms.uTime.value += timer.getDelta()
         const mouseUniform = material.uniforms.uMouse.value as THREE.Vector2
         mouseUniform.lerp(targetMouse, 0.05)
       }
@@ -139,6 +141,7 @@ const VantaBackground: React.FC<VantaBackgroundProps> = ({ darkMode }) => {
 
     return () => {
       cancelAnimationFrame(frameId)
+      timer.dispose()
       window.removeEventListener("resize", resize)
       window.removeEventListener("pointermove", handlePointerMove)
       renderer.dispose()

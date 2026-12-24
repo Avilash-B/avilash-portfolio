@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import Link from "@mui/material/Link";
 import WorkIcon from "@mui/icons-material/Work";
 import { glassSx, glassHoverSx } from "../styles/glass";
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout";
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/containerLayout";
 import { TreeItem, TreeTrunk, useTreeAnimation } from "./Common/VerticalTree";
 
 const experiences = [
@@ -15,7 +15,7 @@ const experiences = [
     url: "https://www.ahead.com/",
     position: "Technical Consultant",
     duration: "May 2025 - Present",
-    description: "Contributed to full-stack development for enterprise applications in the US pharmacy and financial services domains, delivering scalable, high-quality solutions. Improved development velocity and code quality by adopting AI-powered coding tools",
+    description: "Contributed to full-stack development for enterprise applications in the US pharmacy and financial services domains, delivering scalable, high-quality solutions. Improved development velocity and code quality by adopting AI-powered coding tools.",
   },
   {
     company: "Nagarro",
@@ -47,22 +47,19 @@ const Experience = () => {
     <Box
       component="section"
       id="experience"
-      py={10}
-      sx={{ minHeight: '100vh' }}
+      sx={{ py: 10, minHeight: '100vh' }}
     >
       <Container maxWidth={SITE_CONTAINER_MAX_WIDTH} sx={{ px: SITE_CONTAINER_PX }}>
         <Typography
           variant="h3"
           align="center"
-          fontWeight="bold"
-          fontFamily="monospace"
           gutterBottom
-          sx={{ color: 'text.primary' }}
+          sx={{ fontWeight: 'bold', fontFamily: 'monospace', color: 'text.primary' }}
         >
           Experience
         </Typography>
 
-        <Box mt={6} sx={{ position: 'relative' }}>
+        <Box sx={{ mt: 6, position: 'relative' }}>
           <TreeTrunk treeVisible={treeVisible} />
 
           {experiences.map((exp, idx) => (
@@ -89,25 +86,24 @@ const Experience = () => {
                 })}
               >
                 <CardContent>
-                  <Box display="flex" alignItems="center" mb={1.5}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
                     <WorkIcon color="primary" sx={{ mr: 1 }} />
                     <Typography
                       variant="h6"
                       component="div"
-                      fontWeight="medium"
-                      fontFamily="monospace"
+                      sx={{ fontWeight: 'medium', fontFamily: 'monospace' }}
                     >
                       {exp.position}
                     </Typography>
                   </Box>
-                  <Typography variant="body1" mb={0.5}>
+                  <Typography variant="body1" sx={{ mb: 0.5 }}>
                     <Link
                       href={exp.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       color="primary"
                       underline="hover"
-                      fontWeight="medium"
+                      sx={{ fontWeight: 'medium' }}
                     >
                       {exp.company}
                     </Link>

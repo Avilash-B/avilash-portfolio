@@ -15,11 +15,10 @@ import {
   Tooltip,
   useTheme,
   useMediaQuery,
-  Backdrop
 } from "@mui/material"
 import { Menu, Close } from "@mui/icons-material"
 import { glassSx } from "../styles/glass"
-import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/layout"
+import { SITE_CONTAINER_MAX_WIDTH, SITE_CONTAINER_PX } from "../styles/containerLayout"
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -64,7 +63,12 @@ const Header = () => {
   }
 
   const toggleMenu = () => {
-    setIsMenuOpen((prev) => !prev)
+    setIsMenuOpen((prev) => {
+      if (!prev && document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur()
+      }
+      return !prev
+    })
   }
 
   const navItems = [
@@ -127,7 +131,7 @@ const Header = () => {
               transition: 'all 0.3s ease-in-out',
             })}
           >
-            <Stack direction="row" spacing={1} alignItems="center" justifyContent="center" fontFamily="monospace">
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'center', fontFamily: 'monospace' }}>
               {navItems.map((item) => (
                 <NavLink key={item.href} href={item.href}>
                   {item.label}
@@ -191,25 +195,32 @@ const Header = () => {
           </List>
         </Box>
       </Drawer>
-
-      {isMobile && isMenuOpen && (
-        <Backdrop
-          open={isMenuOpen}
-          onClick={toggleMenu}
-          sx={{ zIndex: 1200 }}
-        />
-      )}
     </>
   )
 }
 
-const NavLink = ({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) => (
+const NavLink = ({
+  href,
+  children,
+  external,
+  ref,
+  onClick,
+  ...rest
+}: React.ComponentPropsWithoutRef<"a"> & {
+  href: string
+  children: React.ReactNode
+  external?: boolean
+  ref?: React.Ref<HTMLAnchorElement>
+}) => (
   <Box
     component="a"
+    ref={ref}
     href={href}
     target={external ? "_blank" : undefined}
     rel={external ? "noopener noreferrer" : undefined}
-    onClick={(e: React.MouseEvent) => {
+    {...rest}
+    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+      onClick?.(e)
       if (external) return
       e.preventDefault()
       const target = document.querySelector(href)
