@@ -7,16 +7,16 @@ import {
   Fade
 } from "@mui/material"
 import {
-  FaReact, FaAngular, FaNodeJs, FaDocker, FaHtml5, FaJs, FaGitAlt
+  FaReact, FaAngular, FaNodeJs, FaDocker, FaHtml5, FaJs, FaGitAlt, FaPython, FaNetworkWired
 } from 'react-icons/fa'
 import {
-  SiTypescript, SiNextdotjs, SiPostgresql, SiRedis, SiDotnet, SiApachekafka, SiRabbitmq, SiMongodb
+  SiTypescript, SiNextdotjs, SiPostgresql, SiRedis, SiDotnet, SiApachekafka, SiRabbitmq, SiMongodb, SiLangchain, SiLanggraph
 } from 'react-icons/si'
 import {
   VscAzure, VscAzureDevops
 } from 'react-icons/vsc'
 import {
-  TbBrandCSharp, TbSql
+  TbBrandCSharp, TbSql, TbBrain
 } from 'react-icons/tb'
 import { glassSx } from "../styles/glass"
 import { useScrollAnimation } from "../hooks/useScrollAnimation"
@@ -45,6 +45,11 @@ const skillsData: Skill[] = [
   { name: 'Angular', icon: <FaAngular /> },
   { name: 'React', icon: <FaReact /> },
   { name: 'Next.js', icon: <SiNextdotjs /> },
+  { name: 'Python', icon: <FaPython /> },
+  { name: 'LangGraph', icon: <SiLanggraph /> },
+  { name: 'LangChain', icon: <SiLangchain /> },
+  { name: 'LiteLLM', icon: <TbBrain /> },
+  { name: 'A2A Protocol', icon: <FaNetworkWired /> },
   { name: 'HTML5', icon: <FaHtml5 /> },
 ]
 

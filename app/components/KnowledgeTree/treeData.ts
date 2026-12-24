@@ -55,6 +55,7 @@ export const treeData: TreeData = {
     { id: 'csharp', name: 'C#' },
     { id: 'javascript', name: 'JavaScript' },
     { id: 'typescript-root', name: 'TypeScript' },
+    { id: 'python-root', name: 'Python' },
     { id: 'sql', name: 'SQL' },
     { id: 'git', name: 'Git' },
     { id: 'html', name: 'HTML' },
@@ -66,19 +67,19 @@ export const treeData: TreeData = {
       id: 'frontend',
       name: 'Frontend',
       color: '#4fc3f7',
-      skills: ['react', 'typescript', 'mui', 'vite', 'tanstack-query'],
+      skills: ['react', 'typescript', 'mui', 'vite', 'tanstack-query', 'nextjs'],
     },
     {
       id: 'backend',
       name: 'Backend',
       color: '#9575cd',
-      skills: ['dotnet', 'aspnet-core', 'postgresql', 'kafka', 'redis'],
+      skills: ['dotnet', 'aspnet-core', 'postgresql', 'kafka', 'redis', 'python'],
     },
     {
       id: 'architecture',
       name: 'Architecture',
       color: '#4dd0e1',
-      skills: ['clean-architecture', 'cqrs', 'event-driven', 'microservices', 'background-workers'],
+      skills: ['clean-architecture', 'cqrs', 'event-driven', 'microservices', 'background-workers', 'a2a-protocol'],
     },
     {
       id: 'cloud-devops',
@@ -90,7 +91,7 @@ export const treeData: TreeData = {
       id: 'ai-engineering',
       name: 'AI Engineering',
       color: '#f06292',
-      skills: ['claude-code', 'github-copilot', 'cursor', 'windsurf', 'kiro'],
+      skills: ['claude-code', 'github-copilot', 'cursor', 'windsurf', 'kiro', 'langgraph', 'langchain', 'litellm'],
     },
   ],
 
@@ -125,6 +126,12 @@ export const treeData: TreeData = {
       favoriteFeatures: ['Query invalidation', 'Optimistic updates', 'Infinite queries'],
       projects: ['rx-vector'], relatedSkills: ['react', 'aspnet-core'],
     },
+    nextjs: {
+      id: 'nextjs', name: 'Next.js', branchId: 'frontend', years: 2, proficiency: 84,
+      description: 'React framework for full-stack web apps and AI chat interfaces.',
+      favoriteFeatures: ['App Router', 'Streaming UI', 'Server & client components'],
+      projects: ['idp-agentic-chat', 'portfolio'], relatedSkills: ['react', 'typescript'],
+    },
 
     dotnet: {
       id: 'dotnet', name: '.NET', branchId: 'backend', years: 8, proficiency: 95,
@@ -156,6 +163,12 @@ export const treeData: TreeData = {
       favoriteFeatures: ['Pub/Sub', 'Sorted sets', 'Lua scripting'],
       projects: ['intermex', 'rx-vector'], relatedSkills: ['aspnet-core', 'microservices'],
     },
+    python: {
+      id: 'python', name: 'Python', branchId: 'backend', years: 2, proficiency: 82,
+      description: 'Backend language powering agentic AI services and tool orchestration.',
+      favoriteFeatures: ['Async IO', 'Type hints', 'AI ecosystem'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langgraph', 'langchain', 'litellm', 'a2a-protocol'],
+    },
 
     'clean-architecture': {
       id: 'clean-architecture', name: 'Clean Architecture', branchId: 'architecture', years: 6, proficiency: 90,
@@ -186,6 +199,12 @@ export const treeData: TreeData = {
       description: 'Long-running processors, schedulers and queue consumers.',
       favoriteFeatures: ['Hosted services', 'Channels', 'Graceful shutdown'],
       projects: ['rx-vector', 'intermex'], relatedSkills: ['dotnet', 'kafka', 'redis'],
+    },
+    'a2a-protocol': {
+      id: 'a2a-protocol', name: 'A2A Protocol', branchId: 'architecture', years: 1, proficiency: 80,
+      description: 'Agent-to-Agent protocol for interoperable communication between autonomous IDP agents.',
+      favoriteFeatures: ['Agent discovery', 'Structured task delegation', 'Cross-agent messaging'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['microservices', 'event-driven', 'langgraph', 'python'],
     },
 
     docker: {
@@ -249,9 +268,32 @@ export const treeData: TreeData = {
       favoriteFeatures: ['Spec workflows', 'Steering files', 'Agent hooks'],
       projects: ['portfolio'], relatedSkills: ['windsurf', 'claude-code'],
     },
+    langgraph: {
+      id: 'langgraph', name: 'LangGraph', branchId: 'ai-engineering', years: 1, proficiency: 82,
+      description: 'Stateful multi-agent orchestration for IDP workflows like ticket creation, access lookup, and leave requests.',
+      favoriteFeatures: ['Stateful graphs', 'Tool routing', 'Conditional edges'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langchain', 'litellm', 'python', 'a2a-protocol'],
+    },
+    langchain: {
+      id: 'langchain', name: 'LangChain', branchId: 'ai-engineering', years: 1, proficiency: 82,
+      description: 'Composable LLM chains, tools, and integrations backing conversational AI experiences.',
+      favoriteFeatures: ['Tool calling', 'Structured outputs', 'Runnable pipelines'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langgraph', 'litellm', 'python'],
+    },
+    litellm: {
+      id: 'litellm', name: 'LiteLLM', branchId: 'ai-engineering', years: 1, proficiency: 80,
+      description: 'Unified LLM gateway layer abstracting model providers, routing, and usage tracking.',
+      favoriteFeatures: ['Provider abstraction', 'Fallback routing', 'Unified API'],
+      projects: ['idp-agentic-chat'], relatedSkills: ['langchain', 'langgraph', 'python'],
+    },
   },
 
   projects: [
+    {
+      id: 'idp-agentic-chat', name: 'IDP Agentic Chat', branchId: 'ai-engineering',
+      skills: ['langgraph', 'langchain', 'litellm', 'nextjs', 'python', 'a2a-protocol'],
+      description: 'Company AI chat experience for IDP needs like raising tickets, finding access, and applying for leaves over the A2A protocol.',
+    },
     {
       id: 'rx-vector', name: 'Rx Vector', branchId: 'backend',
       skills: ['react', 'typescript', 'mui', 'vite', 'tanstack-query', 'dotnet', 'aspnet-core', 'postgresql', 'redis', 'clean-architecture', 'background-workers', 'docker', 'linux', 'coolify', 'cloudflare', 'claude-code', 'cursor'],
@@ -264,7 +306,7 @@ export const treeData: TreeData = {
     },
     {
       id: 'portfolio', name: 'Portfolio Website', branchId: 'frontend',
-      skills: ['react', 'typescript', 'mui', 'docker', 'linux', 'coolify', 'cloudflare', 'claude-code', 'windsurf', 'kiro'],
+      skills: ['react', 'typescript', 'mui', 'nextjs', 'docker', 'linux', 'coolify', 'cloudflare', 'claude-code', 'windsurf', 'kiro'],
       description: 'This site: Next.js, MUI, a Three.js shader background and a living knowledge tree.',
     },
   ],

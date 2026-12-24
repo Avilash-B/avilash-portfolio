@@ -103,13 +103,14 @@ export const branchLayouts: BranchLayout[] = treeData.branches.map((branch, bi) 
     y: r(start.y - Math.sin(angle) * reach),
   }
 
-  // Skills fan out past the branch tip with alternating inner/outer radii to avoid label collisions.
+  // Skills fan out past the branch tip across concentric rings to avoid label collisions.
   const skills: SkillLayout[] = branch.skills.map((skillId, si) => {
     const n = branch.skills.length
     const t = n === 1 ? 0.5 : si / (n - 1)
-    const spread = rad(84) // total fan width
+    const spread = n > 6 ? rad(78) : rad(68) // total fan width
     const skillAngle = angle - spread / 2 + t * spread
-    const dist = (si % 2 === 0 ? 115 : 185) + wobble(bi * 10 + si, 8)
+    const rings = n > 6 ? [92, 148, 200] : [115, 195]
+    const dist = rings[si % rings.length] + wobble(bi * 10 + si, 5)
     const pos: Point = {
       x: r(tip.x + Math.cos(skillAngle) * dist),
       y: r(tip.y - Math.sin(skillAngle) * dist),

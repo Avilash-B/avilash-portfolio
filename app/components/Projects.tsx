@@ -21,6 +21,13 @@ const Projects = () => {
 
   const projects = [
     {
+      title: "IDP Agentic Chat",
+      description: "Company AI chat for IDP workflows like raising tickets, finding access, and applying leaves over A2A.",
+      technologies: ["LangGraph", "LangChain", "LiteLLM", "Next.js", "Python", "A2A Protocol"],
+      githubLink: "",
+      liveLink: ""
+    },
+    {
       title: "Patient-Drug Manager",
       description: "",
       image: "/images/project1.jpg",
